@@ -148,6 +148,6 @@ fc.append(f"[0:v]{txt}[vout]")
 out = f"{W}/out/{'reel_music' if MUSIC else 'reel_nomusic'}.mp4"
 os.makedirs(f"{W}/out", exist_ok=True)
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
-     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
+     "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "20M", "-bufsize", "40M", "-profile:v", "high", "-pix_fmt", "yuv420p",
      "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-t", str(TOTAL), out])
 print("done", out)
